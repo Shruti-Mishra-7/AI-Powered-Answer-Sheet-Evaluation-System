@@ -7,5 +7,3 @@ env/
 __pycache__/
 *.pyc
 
-# requirements files
-requirements.txt
