@@ -20,7 +20,7 @@ PDF Loading and Validation
 PDF-to-Image Conversion
         │
         ▼
-Image Preprocessing (Computer Vision)
+Image Validation and Loading
         │
         ▼
 OCR (PaddleOCR)
@@ -70,6 +70,16 @@ Final Results
 - Resource management during page processing
 - Return of generated image paths
 
+**Image Validation and Loading**
+
+- Image path acceptance and file existence validation
+- PNG, JPG, and JPEG format support
+- Image readability and corruption detection
+- Image decoding using OpenCV
+- Exception handling for invalid images
+- Reusable image loading function
+- Preservation of original image content
+
 ### ✅ Initial Experiments Completed
 
 - Image loading using OpenCV
@@ -79,14 +89,60 @@ Final Results
 - Contour detection
 - Bounding box generation
 - Dilation-based text grouping
-- PaddleOCR integration and initial handwritten text extraction
+- Initial handwritten text extraction using PaddleOCR
 - OCR testing on multiple handwritten samples
+- Comparative evaluation of image preprocessing strategies
+
+## Image Preprocessing Experiments
+
+Multiple image representations were evaluated to determine their suitability for handwritten text recognition.
+
+The experiments included a handwritten theory page with uneven lighting and a properly scanned page containing handwritten text and diagrams.
+
+### Preliminary Observations
+
+| Image Representation | Handwritten Theory | Scanned Diagram Page |
+|---|---|---|
+| Original | Good recognition | Best overall among tested inputs |
+| Grayscale | Slight improvement over original | Not tested |
+| Normal Binary | Increased recognition errors | Reduced recognition quality |
+| Inverted Binary | Increased recognition errors | Reduced recognition quality |
+
+These observations are preliminary and based on a limited number of samples.
+
+### Architecture Decision
+
+Based on the initial experiments, original images have been selected as the default OCR input for the MVP.
+
+Adaptive thresholding and other image transformations are not mandatory stages of the current pipeline.
+
+This decision aims to:
+
+- Preserve original visual information
+- Avoid losing faint handwriting details
+- Reduce unnecessary preprocessing operations
+- Avoid redundant image storage
+- Maintain a simple and efficient MVP architecture
+
+Grayscale conversion, adaptive thresholding, and contour-based operations remain available as experimental techniques for future evaluation and segmentation requirements.
+
+### Identified Limitations
+
+- Handwritten character recognition errors
+- Missing or incorrectly recognized words
+- Incomplete recognition of handwritten diagram labels
+- Inability of text OCR alone to interpret diagram structures and relationships
+
+Diagram-based evaluation will require additional visual analysis or faculty review.
 
 ### 🚧 Next Development Stage
 
-- Modular image preprocessing
-- Integration of PDF renderer with the preprocessing pipeline
+- Quantitative OCR performance evaluation
+- Word Error Rate (WER) calculation
+- Character Error Rate (CER) calculation
+- Text detection evaluation using Precision, Recall, F1 Score, and IoU
 - Modular OCR implementation
+- Integration of PDF rendering, image validation, and OCR
 
 ### 📅 Planned Features
 
@@ -111,9 +167,12 @@ The project uses pytest for automated unit testing and regression testing.
 |---|---:|---|
 | PDF Loader | 4 | Passed |
 | PDF Renderer | 2 | Passed |
-| **Total** | **6** | **All Passed** |
+| Image Validation and Loading | 5 | Passed |
+| **Total** | **11** | **All Passed** |
 
-Tests use temporary files and isolated directories to avoid dependencies on personal documents or generated project files.
+Latest test execution: 11 passed in 0.94 seconds.
+
+Tests use temporary files, synthetic images, and isolated directories to avoid dependencies on personal documents or generated project files.
 
 Run tests using:
 
@@ -125,6 +184,7 @@ python -m pytest tests/ -v
 
 - Python 3.11
 - OpenCV
+- NumPy
 - PaddleOCR
 - PaddlePaddle
 - pypdfium2
@@ -136,12 +196,18 @@ python -m pytest tests/ -v
 
 The project follows an iterative development approach focused on building a functional Minimum Viable Product (MVP) before introducing advanced features and optimizations.
 
+Engineering decisions are guided by practical experiments, observed results, and current system requirements.
+
 Development practices include:
 
 - Modular programming
 - DRY principle
+- Single Responsibility Principle
+- YAGNI principle
+- Fail-fast validation
 - Exception handling
 - Resource management
+- Evidence-based technology selection
 - Automated testing and regression testing
 - Meaningful and incremental Git commits
 
@@ -149,4 +215,4 @@ Development practices include:
 
 **Under active development — Iteration 1: Core MVP Pipeline**
 
-Last updated: 30 November 2026
+Last updated: 1 December 2026
