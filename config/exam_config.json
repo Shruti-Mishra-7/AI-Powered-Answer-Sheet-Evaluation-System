@@ -1,0 +1,22 @@
+{
+    "exam_id": "OS_TEST_01",
+    "subject": "Operating Systems",
+    "total_marks": 20,
+    "questions": [
+        {
+            "question_id": "1a",
+            "question_text": "Explain Thrashing.",
+            "max_marks": 5
+        },
+        {
+            "question_id": "1b",
+            "question_text": "Explain Paging.",
+            "max_marks": 5
+        },
+        {
+            "question_id": "2",
+            "question_text": "Explain CPU Scheduling.",
+            "max_marks": 10
+        }
+    ]
+}
