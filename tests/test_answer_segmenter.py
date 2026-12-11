@@ -1,3 +1,5 @@
+import pytest
+from src.answer_segmenter import validate_exam_config
 from src.answer_segmenter import (
     detect_question,
     segment_answers,
@@ -74,3 +76,45 @@ def test_answer_segmentation():
     assert result["review_flags"][0]["question_id"] == "5"
 
     assert answers[0]["regions"][-1]["page_number"] == 2
+
+
+def test_valid_exam_config():
+    config = load_exam_config("config/exam_config.json")
+    validate_exam_config(config)
+
+
+def test_duplicate_question_id():
+    config = load_exam_config("config/exam_config.json")
+
+    config["questions"][1]["question_id"] = (
+        config["questions"][0]["question_id"]
+    )
+
+    with pytest.raises(ValueError, match="Duplicate question ID"):
+        validate_exam_config(config)
+
+
+@pytest.mark.parametrize("marks", [0, -5, "five", True])
+def test_invalid_question_marks(marks):
+    config = load_exam_config("config/exam_config.json")
+    config["questions"][0]["max_marks"] = marks
+
+    with pytest.raises(ValueError, match="Invalid marks"):
+        validate_exam_config(config)
+
+
+def test_total_marks_mismatch():
+    config = load_exam_config("config/exam_config.json")
+    config["total_marks"] += 5
+
+    with pytest.raises(ValueError, match="does not match"):
+        validate_exam_config(config)
+
+
+@pytest.mark.parametrize("field", ["exam_id", "subject"])
+def test_missing_required_field(field):
+    config = load_exam_config("config/exam_config.json")
+    del config[field]
+
+    with pytest.raises(ValueError, match=f"Missing or invalid {field}"):
+        validate_exam_config(config)
